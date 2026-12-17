@@ -1,8 +1,7 @@
 #!/bin/sh
-# TODO: set -e, чтобы контейнер падал с ошибкой, если миграции не применились
+# если миграции упали, скрипт останавливается и uvicorn не стартует
+set -e
 
-# TODO: python -m alembic upgrade head
-#  (именно через "python -m", иначе консольный скрипт alembic не увидит
-#  пакет app в рабочей директории и упадёт с ModuleNotFoundError)
+python -m alembic upgrade head
 
-# TODO: exec uvicorn app.api:app --host 0.0.0.0 --port 8000
+exec uvicorn app.api:app --host 0.0.0.0 --port 8000
